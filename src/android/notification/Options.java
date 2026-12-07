@@ -27,7 +27,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.support.v4.app.NotificationCompat;
 import android.support.v4.app.NotificationCompat.MessagingStyle.Message;
-import android.support.v4.media.session.MediaSessionCompat;
+// import android.support.v4.media.session.MediaSessionCompat;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -652,16 +652,16 @@ public final class Options {
      *
      * @return null if there no session.
      */
-    MediaSessionCompat.Token getMediaSessionToken() {
-        String tag = options.optString("mediaSession", null);
+    // MediaSessionCompat.Token getMediaSessionToken() {
+        // String tag = options.optString("mediaSession", null);
 
-        if (tag == null)
-            return null;
+        // if (tag == null)
+            // return null;
 
-        MediaSessionCompat session = new MediaSessionCompat(context, tag);
+        // MediaSessionCompat session = new MediaSessionCompat(context, tag);
 
-        return session.getSessionToken();
-    }
+        // return session.getSessionToken();
+    // }
 
     /**
      * Strips the hex code #FF00FF => FF00FF

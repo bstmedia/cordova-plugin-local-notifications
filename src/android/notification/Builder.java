@@ -29,8 +29,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.support.v4.app.NotificationCompat;
 import android.support.v4.app.NotificationCompat.MessagingStyle.Message;
-import android.support.v4.media.app.NotificationCompat.MediaStyle;
-import android.support.v4.media.session.MediaSessionCompat;
+// import android.support.v4.media.app.NotificationCompat.MediaStyle;
+// import android.support.v4.media.session.MediaSessionCompat;
 import static android.os.Build.VERSION.SDK_INT;
 import static android.os.Build.VERSION_CODES.M;
 					  
@@ -180,41 +180,34 @@ public final class Builder {
      *
      * @param builder Local notification builder instance.
      */
-    private void applyStyle(NotificationCompat.Builder builder) {
-        Message[] messages = options.getMessages();
-        String summary     = options.getSummary();
+	   private void applyStyle(NotificationCompat.Builder builder) {
+		Message[] messages = options.getMessages();
+		String summary     = options.getSummary();
 
-        if (messages != null) {
-            applyMessagingStyle(builder, messages);
-            return;
-        }
+		if (messages != null) {
+			applyMessagingStyle(builder, messages);
+			return;
+		}
 
-        MediaSessionCompat.Token token = options.getMediaSessionToken();
+		List<Bitmap> pics = options.getAttachments();
 
-        if (token != null) {
-            applyMediaStyle(builder, token);
-            return;
-        }
+		if (pics.size() > 0) {
+			applyBigPictureStyle(builder, pics);
+			return;
+		}
 
-        List<Bitmap> pics = options.getAttachments();
+		String text = options.getText();
 
-        if (pics.size() > 0) {
-            applyBigPictureStyle(builder, pics);
-            return;
-        }
+		if (text != null && text.contains("\n")) {
+			applyInboxStyle(builder);
+			return;
+		}
 
-        String text = options.getText();
+		if (text == null || summary == null && text.length() < 45)
+			return;
 
-        if (text != null && text.contains("\n")) {
-            applyInboxStyle(builder);
-            return;
-        }
-
-        if (text == null || summary == null && text.length() < 45)
-            return;
-
-        applyBigTextStyle(builder);
-    }
+		applyBigTextStyle(builder);
+	}
 
     /**
      * Apply inbox style.
@@ -297,16 +290,16 @@ public final class Builder {
      * @param builder Local notification builder instance.
      * @param token   The media session token.
      */
-    private void applyMediaStyle(NotificationCompat.Builder builder,
-                                 MediaSessionCompat.Token token) {
-        MediaStyle style;
+    // private void applyMediaStyle(NotificationCompat.Builder builder,
+                                 // MediaSessionCompat.Token token) {
+        // MediaStyle style;
 
-        style = new MediaStyle(builder)
-                .setMediaSession(token)
-                .setShowActionsInCompactView(1);
+        // style = new MediaStyle(builder)
+                // .setMediaSession(token)
+                // .setShowActionsInCompactView(1);
 
-        builder.setStyle(style);
-    }
+        // builder.setStyle(style);
+    // }
 
     /**
      * Set intent to handle the delete event. Will clean up some persisted
