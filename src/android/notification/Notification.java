@@ -219,7 +219,7 @@ public final class Notification {
 
 			int flags = FLAG_CANCEL_CURRENT;
             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                flags = 33554432 | FLAG_CANCEL_CURRENT;
+                flags = 67108864 | FLAG_CANCEL_CURRENT;
             } 
             PendingIntent pi = PendingIntent.getBroadcast(
                     context, 0, intent, flags);
@@ -310,7 +310,7 @@ public final class Notification {
 
 			int flags = FLAG_CANCEL_CURRENT;
             if (android.os.Build.VERSION.SDK_INT >= 31) {
-                flags = 33554432 | FLAG_CANCEL_CURRENT;
+                flags = 67108864 | FLAG_CANCEL_CURRENT;
             }
             PendingIntent pi = PendingIntent.getBroadcast(
                     context, 0, intent, flags);
