@@ -331,7 +331,7 @@ public final class Builder {
 
 	int flags = FLAG_UPDATE_CURRENT;
 		if (android.os.Build.VERSION.SDK_INT >= 31) {
-			flags = 33554432 | FLAG_UPDATE_CURRENT;
+			flags = 67108864 | FLAG_UPDATE_CURRENT;
 		}
         PendingIntent deleteIntent = PendingIntent.getBroadcast(
                 context, reqCode, intent, flags);
@@ -364,7 +364,7 @@ public final class Builder {
 
 		int flags = FLAG_UPDATE_CURRENT;
 		if (android.os.Build.VERSION.SDK_INT >= 31) {
-			flags = 33554432 | FLAG_UPDATE_CURRENT;
+			flags = 67108864 | FLAG_UPDATE_CURRENT;
 		}
         PendingIntent contentIntent = PendingIntent.getActivity(
                 context, reqCode, intent, flags);
@@ -416,8 +416,17 @@ public final class Builder {
 
         int reqCode = random.nextInt();
 
-        return PendingIntent.getActivity(
-                context, reqCode, intent, FLAG_CANCEL_CURRENT);
+        int flags = FLAG_CANCEL_CURRENT;
+		if (android.os.Build.VERSION.SDK_INT >= 31) {
+			if (action.isWithInput()) {
+				flags = 33554432 | FLAG_CANCEL_CURRENT;
+			} else {
+				flags = 67108864 | FLAG_CANCEL_CURRENT;
+			}
+		}
+
+		return PendingIntent.getActivity(
+				context, reqCode, intent, flags);
     }
 
     /**
